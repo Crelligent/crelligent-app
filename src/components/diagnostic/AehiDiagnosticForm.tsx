@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronRight, Activity, ArrowLeft } from 'lucide-react';
 import { submitAehiScore } from '@/app/actions/aehi';
 import { identifyUser, trackEvent } from '@/lib/mixpanel';
@@ -34,8 +34,21 @@ export default function AehiDiagnosticForm() {
   
   // Lead form state
   const [formData, setFormData] = useState({ email: '', company: '', country: 'Nigeria', industry: 'Financial Services' });
+  const [cohortSlug, setCohortSlug] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get('cohort') || params.get('partner') || '').trim().toLowerCase();
+      if (/^[a-z0-9-]{2,48}$/.test(raw)) {
+        setCohortSlug(raw);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   // Results calculation
   const getScores = () => {
@@ -82,6 +95,7 @@ export default function AehiDiagnosticForm() {
       l3_score: scores.l3,
       l4_score: scores.l4,
       l5_score: scores.l5,
+      cohort_slug: cohortSlug,
     });
 
     setIsSubmitting(false);
@@ -103,6 +117,7 @@ export default function AehiDiagnosticForm() {
         country: formData.country,
         industry: formData.industry,
         company_name: formData.company,
+        ...(cohortSlug ? { cohort_slug: cohortSlug } : {}),
       });
       setStep('results');
     } else {
@@ -123,6 +138,11 @@ export default function AehiDiagnosticForm() {
           <p className="text-gray-400 font-[200] leading-relaxed mb-8 max-w-lg mx-auto">
             Evaluate your enterprise across the 5 layers of the ESRE OS framework. 15 questions. 3 minutes. Discover exactly where your operations are vulnerable.
           </p>
+          {cohortSlug && (
+            <p className="text-xs uppercase tracking-widest text-emerald-300/90 mb-6 font-mono">
+              Partner Cohort: {cohortSlug} · Individual answers stay strictly confidential
+            </p>
+          )}
           <button 
             onClick={() => setStep('quiz')}
             className="px-8 py-4 bg-white text-black rounded-full font-[500] uppercase tracking-widest text-sm hover:bg-gray-200 transition-colors inline-flex items-center gap-3"

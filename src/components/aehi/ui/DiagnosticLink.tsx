@@ -16,6 +16,7 @@ export function DiagnosticLink({
   size = 'md',
   fullWidthOnMobile = false,
   className = '',
+  cohortSlug,
   children = 'Take the free diagnostic',
 }: {
   location: string
@@ -23,14 +24,17 @@ export function DiagnosticLink({
   size?: 'md' | 'sm'
   fullWidthOnMobile?: boolean
   className?: string
+  cohortSlug?: string
   children?: React.ReactNode
 }) {
+  const cleanCohort = cohortSlug && /^[a-z0-9-]{2,48}$/.test(cohortSlug) ? cohortSlug : null
+  const href = cleanCohort ? `${EDITION.diagnosticUrl}?cohort=${encodeURIComponent(cleanCohort)}` : EDITION.diagnosticUrl
   const onClick = () => track('diagnostic_click', { location })
   const hidden = <span className="sr-only"> (opens crelligent.com)</span>
 
   if (variant === 'inline' || variant === 'plain') {
     return (
-      <a href={EDITION.diagnosticUrl} onClick={onClick} className={`${variant === 'inline' ? 'link-inline' : ''} ${className}`}>
+      <a href={href} onClick={onClick} className={`${variant === 'inline' ? 'link-inline' : ''} ${className}`}>
         {children}
         {hidden}
       </a>
@@ -38,7 +42,7 @@ export function DiagnosticLink({
   }
   if (variant === 'tertiary') {
     return (
-      <a href={EDITION.diagnosticUrl} onClick={onClick} className={`link-tertiary ${className}`}>
+      <a href={href} onClick={onClick} className={`link-tertiary ${className}`}>
         <span>{children}</span>
         {hidden}
         <ArrowUpRight className="arrow h-4 w-4 flex-none" aria-hidden="true" />
@@ -53,7 +57,7 @@ export function DiagnosticLink({
     className,
   ].join(' ')
   return (
-    <a href={EDITION.diagnosticUrl} onClick={onClick} className={cls}>
+    <a href={href} onClick={onClick} className={cls}>
       <span>{children}</span>
       {hidden}
       <ArrowUpRight className="h-4 w-4 flex-none" aria-hidden="true" />

@@ -15,20 +15,20 @@ import { PartnershipCTA } from '@/components/core-landing/PartnershipCTA'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Crelligent Core: Business Tools for Small Traders',
-  description: 'Survival intelligence for the grassroots economy. Crelligent Core translates raw conversational data into structured business vitals for the informal sector.',
-  alternates: { canonical: '/core' },
+  title: 'Crelligent Core | Informal Economy Intelligence',
+  description:
+    'Survival intelligence for the grassroots economy. Crelligent Core translates raw WhatsApp conversations into structured business ledgers and bankable ESRE Vitals Scores.',
 }
 
 export default function CoreLandingPage() {
   return (
-    <main className="min-h-screen bg-[#050505] text-white selection:bg-[#3b82f6] selection:text-white pt-24 lg:pt-32">
+    <main className="min-h-screen bg-[#050505] text-white selection:bg-emerald-500 selection:text-black">
       <CoreNavigation />
-      
+
       <HeroSection />
+      <TheVitalsBot />
       <TheProblem />
       <ThePhilosophy />
-      <TheVitalsBot />
       <TheVitalsCheck />
       <TheVitalsScore />
       <SurvivalIntelligence />
@@ -44,4 +44,3 @@ export default function CoreLandingPage() {
 }
 
 export const dynamic = 'force-dynamic'
-

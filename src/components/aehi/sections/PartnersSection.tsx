@@ -104,6 +104,15 @@ export function PartnersSection() {
             </li>
           ))}
         </ul>
+        <div className="panel mt-10 max-w-3xl bg-aehi-surface">
+          <p className="t-label text-aehi-text-subtle">How Partner Cohort Links work</p>
+          <p className="t-body mt-2">
+            Every approved partner receives a dedicated cohort link (<code className="font-mono text-sm">crelligent.com/aehi/cohorts/your-name</code>)
+            to share with members or portfolio CEOs, plus a private tokenised benchmark dashboard. Submissions are tagged
+            automatically while keeping every company&apos;s individual answers strictly confidential. Once at least {MIN_GROUP_SIZE}{' '}
+            enterprises complete the diagnostic, your aggregate L1–L5 cohort baseline unlocks automatically.
+          </p>
+        </div>
       </Band>
 
       <Band id="enquiry" tone="deep" labelledBy="enquiry-title">

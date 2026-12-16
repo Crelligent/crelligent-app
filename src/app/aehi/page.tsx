@@ -71,7 +71,7 @@ export default async function HomePage() {
         <div className="mt-10 lg:mt-14">
           <LayerStack
             footer={
-              <TextLink href="/aehi#methodology#layers" className="mt-2">
+              <TextLink href="/aehi#layers" className="mt-2">
                 Read all five layers as text
               </TextLink>
             }

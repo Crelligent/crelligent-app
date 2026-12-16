@@ -43,7 +43,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         Yes, you will still get your score. Your answers will not be included in the mid-market results; the{' '}
-        <Link href="/aehi#methodology#scope" className="link-inline">
+        <Link href="/aehi#scope" className="link-inline">
           methodology
         </Link>{' '}
         explains the definition.

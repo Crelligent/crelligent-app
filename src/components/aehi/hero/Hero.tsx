@@ -170,7 +170,7 @@ export function Hero({
 
       {/* Jump links: the page's sections (replaces the old section bar) */}
       <nav aria-label="AEHI sections" className="relative border-t border-aehi-line">
-        <ul className="container-x flex gap-x-6 overflow-x-auto py-1.5 [scrollbar-width:none] lg:justify-between">
+        <ul className="container-x flex flex-wrap gap-x-5 gap-y-1 py-2 lg:flex-nowrap lg:justify-between">
           {NAV_LINKS.filter((l) => l.href !== '/aehi').map((l) => (
             <li key={l.href} className="shrink-0">
               <a

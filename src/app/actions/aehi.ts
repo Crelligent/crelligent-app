@@ -14,6 +14,7 @@ export async function submitAehiScore(data: {
   l3_score: number;
   l4_score: number;
   l5_score: number;
+  cohort_slug?: string | null;
 }) {
   try {
     const supabase = createAdminClient();
@@ -22,6 +23,11 @@ export async function submitAehiScore(data: {
     if (!data.email || !data.company_name || !data.country || !data.industry) {
       throw new Error("Missing required fields");
     }
+
+    const cleanCohort =
+      typeof data.cohort_slug === 'string' && /^[a-z0-9-]{2,48}$/.test(data.cohort_slug.trim().toLowerCase())
+        ? data.cohort_slug.trim().toLowerCase()
+        : null;
 
     // Insert into Supabase
     const { error } = await supabase
@@ -39,6 +45,7 @@ export async function submitAehiScore(data: {
           l4_score: data.l4_score,
           l5_score: data.l5_score,
           source: 'website_diagnostic',
+          ...(cleanCohort ? { cohort_slug: cleanCohort } : {}),
           created_at: new Date().toISOString(),
         }
       ]);

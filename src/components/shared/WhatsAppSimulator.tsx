@@ -4,6 +4,16 @@ import { useState, useRef, useEffect } from 'react';
 import { Send, Phone, Video, MoreVertical, Check, CheckCheck } from 'lucide-react';
 import Image from 'next/image';
 
+export interface ParsedLedgerItem {
+  id: string;
+  intent: string;
+  item: string;
+  amount: number;
+  counterparty: string;
+  payment_method: string;
+  raw: string;
+}
+
 type Message = {
   id: string;
   role: 'user' | 'bot';
@@ -12,165 +22,221 @@ type Message = {
   status: 'sent' | 'delivered' | 'read';
 };
 
-export function WhatsAppSimulator() {
+const SAMPLE_PROMPTS = [
+  'I sell 4 bags rice 320k transfer',
+  'Mama Nkechi carry 3 cartons Indomie 24k credit',
+  'Bought diesel for generator 18k cash',
+  'Mama Nkechi paid back 15k transfer',
+];
+
+export function WhatsAppSimulator({
+  onParsed,
+}: {
+  onParsed?: (entry: ParsedLedgerItem) => void;
+}) {
+  // Static initial timestamp prevents React SSR/client hydration mismatch (#418)
   const [messages, setMessages] = useState<Message[]>([
     {
-      id: '1',
+      id: 'welcome-1',
       role: 'bot',
-      content: 'Hello! I am your ESRE Vitals Bot. 🟢 Try testing me! Type something like "I just sold 5 bags of rice for ₦40,000" below.',
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      status: 'read'
-    }
+      content:
+        'Hello! I am your ESRE Vitals Bot. Tell me what you sold, spent, or who took goods on credit — in English or Pidgin — and watch the live ledger update.',
+      timestamp: 'Now',
+      status: 'read',
+    },
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   useEffect(() => {
-    scrollToBottom();
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
 
-  const handleSend = async () => {
-    if (!input.trim()) return;
+  const sendMessage = async (rawText: string) => {
+    const trimmed = rawText.trim();
+    if (!trimmed || isTyping) return;
 
+    const nowLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const userMessage: Message = {
       id: Date.now().toString(),
       role: 'user',
-      content: input,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      status: 'sent'
+      content: trimmed,
+      timestamp: nowLabel,
+      status: 'sent',
     };
 
-    setMessages(prev => [...prev, userMessage]);
+    setMessages((prev) => [...prev, userMessage]);
     setInput('');
     setIsTyping(true);
+    setSendError(null);
 
     try {
       const response = await fetch('/api/bot/webhook', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: input, userId: 'demo_user_123' })
+        body: JSON.stringify({ message: trimmed, userId: 'demo_user_123' }),
       });
-      
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
       const data = await response.json();
-      
+      const replyText = data.reply || 'Updated your ledger!';
+
       setIsTyping(false);
-      setMessages(prev => [...prev, {
+      setMessages((prev) => [
+        ...prev.map((m) => (m.id === userMessage.id ? { ...m, status: 'read' as const } : m)),
+        {
           id: (Date.now() + 1).toString(),
           role: 'bot',
-          content: data.reply,
+          content: replyText,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          status: 'read'
-      }]);
+          status: 'read',
+        },
+      ]);
+
+      if (onParsed && data.extractedData) {
+        const ext = data.extractedData;
+        const parsedAmount = Number(String(ext.revenue_or_cost || '0').replace(/[^0-9.]/g, '')) || 0;
+        onParsed({
+          id: `${Date.now()}`,
+          intent: ext.intent || 'unknown',
+          item: ext.item || 'general_goods',
+          amount: parsedAmount,
+          counterparty: ext.counterparty || '',
+          payment_method: ext.payment_method || 'unknown',
+          raw: trimmed,
+        });
+      }
     } catch (error) {
       console.error(error);
       setIsTyping(false);
+      setSendError('Could not reach the Vitals Bot right now. Please try again.');
     }
   };
 
   return (
-    <div className="w-full max-w-md mx-auto h-[550px] flex flex-col bg-[#efeae2] border border-white/10 rounded-3xl overflow-hidden shadow-2xl relative font-sans">
-      {/* WhatsApp Header */}
-      <div className="bg-[#008069] text-white px-4 py-3 flex items-center justify-between z-10 shadow-md">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden border-2 border-[#00a884]">
-            <Image
-              src="/logo.png"
-              alt="Crelligent"
-              width={24}
-              height={24}
-              className="w-6 h-6 object-contain"
-            />
+    <div className="w-full max-w-md mx-auto flex flex-col gap-3 font-sans">
+      <div className="w-full h-[520px] flex flex-col bg-[#efeae2] border border-white/15 rounded-2xl overflow-hidden shadow-2xl relative">
+        {/* WhatsApp Header */}
+        <div className="bg-[#075E54] text-white px-4 py-3 flex items-center justify-between z-10 shadow-sm">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden border border-emerald-300/60">
+              <Image src="/logo.png" alt="Crelligent" width={22} height={22} className="w-5 h-5 object-contain" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-[14px] leading-tight">ESRE Vitals Bot</h3>
+              <p className="text-[11px] text-emerald-100/90">Online · Crelligent Core</p>
+            </div>
           </div>
-          <div>
-            <h3 className="font-semibold text-[15px]">ESRE Vitals Bot</h3>
-            <p className="text-[11px] text-white/80">Online</p>
+          <div className="flex items-center gap-3.5 text-white/90">
+            <Video className="w-4 h-4" />
+            <Phone className="w-4 h-4" />
+            <MoreVertical className="w-4 h-4" />
           </div>
         </div>
-        <div className="flex items-center gap-4 text-white">
-          <Video className="w-5 h-5" />
-          <Phone className="w-5 h-5" />
-          <MoreVertical className="w-5 h-5" />
-        </div>
-      </div>
 
-      {/* Chat Area */}
-      <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 relative bg-[url('https://i.pinimg.com/736x/8c/98/99/8c98994518b575bfd8c949e91d20548b.jpg')] bg-cover bg-center">
-        {/* Background overlay for better readability */}
-        <div className="absolute inset-0 bg-[#efeae2]/80 z-0" />
+        {/* Chat Area (native CSS dot pattern, no external image hotlink) */}
+        <div
+          className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 relative"
+          style={{
+            backgroundColor: '#e5ddd5',
+            backgroundImage: 'radial-gradient(circle, rgba(0,0,0,0.05) 1px, transparent 1px)',
+            backgroundSize: '18px 18px',
+          }}
+          role="log"
+          aria-live="polite"
+        >
+          <div className="text-center z-10 my-1">
+            <span className="text-[11px] bg-white/80 text-zinc-600 px-2.5 py-0.5 rounded-md shadow-xs uppercase tracking-wider font-medium">
+              Today
+            </span>
+          </div>
 
-        <div className="text-center z-10 my-2">
-            <span className="text-xs bg-white/50 text-gray-600 px-2 py-1 rounded-lg backdrop-blur-sm shadow-sm uppercase tracking-wider font-semibold">Today</span>
-        </div>
-
-        {messages.map(msg => (
-          <div
-            key={msg.id}
-            className={`flex w-full z-10 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-          >
-            <div
-              className={`max-w-[85%] rounded-lg px-3 py-2 text-[14.5px] leading-relaxed shadow-sm relative ${
-                msg.role === 'user' 
-                  ? 'bg-[#d9fdd3] text-[#111b21] rounded-tr-none' 
-                  : 'bg-white text-[#111b21] rounded-tl-none'
-              }`}
-            >
-              <span>{msg.content}</span>
-              <div className="flex items-center justify-end gap-1 mt-1 text-[10px] text-gray-500 float-right ml-4">
-                <span>{msg.timestamp}</span>
-                {msg.role === 'user' && (
-                  msg.status === 'read' ? <CheckCheck className="w-3 h-3 text-[#53bdeb]" /> : <Check className="w-3 h-3" />
-                )}
+          {messages.map((msg) => (
+            <div key={msg.id} className={`flex w-full z-10 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div
+                className={`max-w-[85%] rounded-xl px-3.5 py-2 text-[13.5px] leading-relaxed shadow-xs ${
+                  msg.role === 'user'
+                    ? 'bg-[#d9fdd3] text-[#111b21] rounded-tr-none'
+                    : 'bg-white text-[#111b21] rounded-tl-none'
+                }`}
+              >
+                <p className="whitespace-pre-wrap">{msg.content}</p>
+                <div className="flex items-center justify-end gap-1 mt-1 text-[10px] text-zinc-500">
+                  <span>{msg.timestamp}</span>
+                  {msg.role === 'user' &&
+                    (msg.status === 'read' ? (
+                      <CheckCheck className="w-3.5 h-3.5 text-[#53bdeb]" />
+                    ) : (
+                      <Check className="w-3.5 h-3.5" />
+                    ))}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-        {isTyping && (
-          <div className="flex w-full z-10 justify-start">
-            <div className="bg-white rounded-lg rounded-tl-none px-4 py-3 shadow-sm flex gap-1 items-center">
-              <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-              <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-              <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
-            </div>
-          </div>
-        )}
-        <div ref={messagesEndRef} />
-      </div>
+          ))}
 
-      {/* Input Area */}
-      <div className="bg-[#f0f2f5] p-3 flex gap-2 z-10 relative">
-        {/* Pulsing indicator to draw attention */}
-        {messages.length === 1 && (
-            <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full animate-bounce shadow-lg flex items-center whitespace-nowrap z-20">
-                <span className="relative flex h-2 w-2 mr-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
-                </span>
-                Type here to test it!
-                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-amber-500 rotate-45"></div>
+          {isTyping && (
+            <div className="flex w-full z-10 justify-start">
+              <div className="bg-white rounded-xl rounded-tl-none px-4 py-3 shadow-xs flex gap-1 items-center">
+                <div className="w-1.5 h-1.5 bg-zinc-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                <div className="w-1.5 h-1.5 bg-zinc-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                <div className="w-1.5 h-1.5 bg-zinc-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+              </div>
             </div>
-        )}
+          )}
 
-        <div className="flex-1 bg-white rounded-xl px-4 py-2 flex items-center shadow-sm relative">
+          {sendError && (
+            <div className="self-center z-10 bg-red-50 border border-red-200 text-red-700 text-xs px-3 py-1.5 rounded-lg">
+              {sendError}
+            </div>
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+
+        {/* Input Area */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            sendMessage(input);
+          }}
+          className="bg-[#f0f2f5] p-2.5 flex gap-2 z-10 border-t border-black/5"
+        >
           <input
             type="text"
-            className="w-full outline-none text-[#111b21] bg-transparent text-[15px]"
-            placeholder="Type a message"
+            className="flex-1 bg-white rounded-full px-4 py-2 outline-none text-[#111b21] placeholder:text-zinc-500 text-sm border border-black/10 focus:border-[#075E54]"
+            placeholder='Try: "Sold 5 bags rice 40k"'
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+            disabled={isTyping}
           />
-        </div>
-        <button 
-          onClick={handleSend}
-          className="w-10 h-10 rounded-full bg-[#00a884] flex items-center justify-center text-white shrink-0 hover:bg-[#008f6f] transition-colors shadow-sm"
-        >
-          <Send className="w-5 h-5 ml-1" />
-        </button>
+          <button
+            type="submit"
+            disabled={isTyping || !input.trim()}
+            aria-label="Send message"
+            className="w-9 h-9 rounded-full bg-[#075E54] disabled:opacity-40 flex items-center justify-center text-white shrink-0 hover:bg-[#064e46] transition-colors cursor-pointer"
+          >
+            <Send className="w-4 h-4" />
+          </button>
+        </form>
+      </div>
+
+      {/* 1-Click Sample Prompts */}
+      <div className="flex flex-wrap gap-1.5">
+        {SAMPLE_PROMPTS.map((sample) => (
+          <button
+            key={sample}
+            type="button"
+            onClick={() => sendMessage(sample)}
+            disabled={isTyping}
+            className="text-[11px] text-left px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-zinc-300 transition-colors cursor-pointer disabled:opacity-40"
+          >
+            “{sample}”
+          </button>
+        ))}
       </div>
     </div>
   );
