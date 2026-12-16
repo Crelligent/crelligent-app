@@ -28,13 +28,23 @@ const botResponseSchema = z.object({
 
 function parseNaira(text: string): number {
   const cleaned = text.replace(/,/g, '');
-  const match = cleaned.match(/(?:₦|ngn|naira)?\s*(\d+(?:\.\d+)?)\s*(k|m)?\b/i);
-  if (!match) return 0;
-  let num = parseFloat(match[1]);
-  const suffix = (match[2] || '').toLowerCase();
-  if (suffix === 'k') num *= 1000;
-  if (suffix === 'm') num *= 1000000;
-  return Math.round(num);
+  // 1. Prioritize explicit currency prefix (₦/NGN/Naira) or k/m shorthand (e.g. 320k, 1.5m, ₦40000)
+  const explicit = [...cleaned.matchAll(/(?:(?:₦|ngn|naira)\s*(\d+(?:\.\d+)?)\s*(k|m)?|\b(\d+(?:\.\d+)?)\s*(k|m))\b/gi)];
+  if (explicit.length > 0) {
+    let best = 0;
+    for (const m of explicit) {
+      const raw = parseFloat(m[1] || m[3] || '0');
+      const suffix = (m[2] || m[4] || '').toLowerCase();
+      const val = suffix === 'm' ? raw * 1_000_000 : suffix === 'k' ? raw * 1_000 : raw;
+      if (val > best) best = val;
+    }
+    return Math.round(best);
+  }
+  // 2. Otherwise pick the largest plain number >= 100 (avoids confusing "4 bags" with ₦4)
+  const plains = [...cleaned.matchAll(/\b(\d+(?:\.\d+)?)\b/g)]
+    .map((m) => parseFloat(m[1]))
+    .filter((n) => n >= 100);
+  return plains.length > 0 ? Math.round(Math.max(...plains)) : 0;
 }
 
 function fmtNaira(n: number): string {
