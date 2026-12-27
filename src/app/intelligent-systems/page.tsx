@@ -73,17 +73,6 @@ const hardwareProducts = [
     color: '#3b82f6',
   },
   {
-    id: 'tlm',
-    name: 'Tank Level Monitor',
-    abbr: 'TLM',
-    tagline: 'Non-Contact Liquid Intelligence',
-    description:
-      'Ultrasonic or pressure-based tank monitoring with real-time fuel theft detection and automated replenishment triggers.',
-    image: '/images/Tank Level Monitor.png',
-    specs: ['Tank level by ultrasonic or pressure sensing', 'Fuel theft alerts', 'Refill triggers'],
-    color: '#8b5cf6',
-  },
-  {
     id: 'cep',
     name: 'Crelligent Edge Panel',
     abbr: 'CEP',
