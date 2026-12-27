@@ -37,10 +37,13 @@ export default function OnboardingPage() {
     employees: "",
     contactName: "",
     email: "",
-    // L1 Business Design
+    // Identity & Strategy
     mission: "",
-    revenueStreams: "",
+    vision: "",
+    coreValues: "",
     objectives: "",
+    // L1 Business Design
+    revenueStreams: "",
     // L2 Core Processes & L3 Tech Stack
     coreProcesses: "",
     currentSystems: "",
@@ -378,10 +381,57 @@ export default function OnboardingPage() {
             )}
 
             {mode === "form" && step === 2 && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
+              <div className="space-y-5 animate-in fade-in slide-in-from-bottom-4">
                 <h2 className="text-2xl font-light text-white mb-6 border-b border-white/5 pb-4">
-                  Step 2 · L1 Business Design &amp; L2 Core Processes
+                  Step 2 · Mission, Vision, Goals &amp; L1–L2 Core
                 </h2>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <label className="text-sm text-gray-400 font-sans">Mission Statement</label>
+                    <textarea
+                      value={formData.mission}
+                      onChange={(e) => updateField("mission", e.target.value)}
+                      className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#22c55e]/50 font-sans min-h-[82px]"
+                      placeholder="Why does your organization exist?"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-sm text-gray-400 font-sans">Vision Statement</label>
+                    <textarea
+                      value={formData.vision}
+                      onChange={(e) => updateField("vision", e.target.value)}
+                      className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#22c55e]/50 font-sans min-h-[82px]"
+                      placeholder="Where is the company headed in 5–10 years?"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-sm text-gray-400 font-sans">
+                    Core Values &amp; Cultural Principles
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.coreValues}
+                    onChange={(e) => updateField("coreValues", e.target.value)}
+                    className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#22c55e]/50 font-sans"
+                    placeholder="e.g. Reliability First · Radical Transparency · Ownership · Customer Obsession"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-sm text-gray-400 font-sans">
+                    Strategic Goals &amp; Primary Objectives (1–3 Years)
+                  </label>
+                  <textarea
+                    value={formData.objectives}
+                    onChange={(e) => updateField("objectives", e.target.value)}
+                    className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#22c55e]/50 font-sans min-h-[82px]"
+                    placeholder="List your top 3 measurable goals (e.g. revenue target, new markets, cost reduction, capital readiness)..."
+                  />
+                </div>
 
                 <div className="space-y-2">
                   <label className="text-sm text-gray-400 font-sans">
@@ -390,20 +440,8 @@ export default function OnboardingPage() {
                   <textarea
                     value={formData.revenueStreams}
                     onChange={(e) => updateField("revenueStreams", e.target.value)}
-                    className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#22c55e]/50 font-sans min-h-[92px]"
+                    className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#22c55e]/50 font-sans min-h-[80px]"
                     placeholder="What are your top 2–3 products/services, who buys them, and how are they priced?"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm text-gray-400 font-sans">
-                    L1 · Top 3 Business Objectives (Next 12–24 Months)
-                  </label>
-                  <textarea
-                    value={formData.objectives}
-                    onChange={(e) => updateField("objectives", e.target.value)}
-                    className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#22c55e]/50 font-sans min-h-[84px]"
-                    placeholder="e.g. Scale to 3 new cities, cut operational leakages by 20%, prepare for institutional capital..."
                   />
                 </div>
 
@@ -414,7 +452,7 @@ export default function OnboardingPage() {
                   <textarea
                     value={formData.coreProcesses}
                     onChange={(e) => updateField("coreProcesses", e.target.value)}
-                    className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#22c55e]/50 font-sans min-h-[92px]"
+                    className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#22c55e]/50 font-sans min-h-[80px]"
                     placeholder="List your 3–5 primary workflows (e.g. Order-to-Delivery, Procurement, Client Onboarding) and where delays happen today..."
                   />
                 </div>
