@@ -25,6 +25,7 @@ const footerLinks = {
         { name: 'Core', href: '/core' },
         { name: 'Foundry', href: '/foundry' },
         { name: 'Enterprise', href: '/enterprise' },
+        { name: 'Frontier', href: '/frontier' },
         { name: 'Intelligent Systems', href: '/intelligent-systems' },
         { name: 'Contact', href: '/contact' },
     ],
