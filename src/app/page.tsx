@@ -8,6 +8,7 @@ import { HeroSlider } from '@/components/landing/HeroSlider'
 import { ESRESection } from '@/components/landing/ESRESection'
 import { ClientPortalShowcase } from '@/components/landing/ClientPortalShowcase'
 import { EsreIntelligenceShowcase } from '@/components/landing/EsreIntelligenceShowcase'
+import { FrontierSection } from '@/components/landing/FrontierSection'
 import EsreOsIntroduction from '@/components/landing/EsreOsIntroduction'
 import EsreOsPerformanceScore from '@/components/landing/EsreOsPerformanceScore'
 import { AEHISection } from '@/components/AEHISection'
@@ -461,6 +462,9 @@ export default function LandingPage() {
 
       {/* ESRE AI Intelligence Engine Showcase */}
       <EsreIntelligenceShowcase />
+
+      {/* Crelligent Frontier — Space, Nanotechnology & Deep-Tech */}
+      <FrontierSection />
 
       {/* AEHI Section */}
       <AEHISection />
