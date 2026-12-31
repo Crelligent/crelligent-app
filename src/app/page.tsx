@@ -451,6 +451,9 @@ export default function LandingPage() {
         </div>
       </section >
 
+      {/* Crelligent Frontier — Space, Nanotechnology & Deep-Tech Foundation for Africa */}
+      <FrontierSection />
+
       {/* Flagship Engagement: ESRE (Platform) */}
       <EsreOsIntroduction />
       <ESRESection />
@@ -462,9 +465,6 @@ export default function LandingPage() {
 
       {/* ESRE AI Intelligence Engine Showcase */}
       <EsreIntelligenceShowcase />
-
-      {/* Crelligent Frontier — Space, Nanotechnology & Deep-Tech */}
-      <FrontierSection />
 
       {/* AEHI Section */}
       <AEHISection />

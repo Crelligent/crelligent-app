@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { Navigation } from '@/components/shared/Navigation'
 import { Footer } from '@/components/shared/Footer'
 import {
@@ -175,20 +176,20 @@ export default function FrontierPage() {
             </div>
 
             <h1 className="max-w-4xl text-4xl font-light tracking-tight font-outfit text-white sm:text-6xl leading-[1.08] mb-6">
-              The Operating System &amp; Commercialization Layer for{' '}
+              The Infrastructure &amp; Foundation for Africa&apos;s Breakthroughs in{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-emerald-300 to-indigo-400 font-normal">
-                Frontier Technology.
+                Space, Nanotechnology &amp; Deep-Tech.
               </span>
             </h1>
 
             <p className="max-w-2xl text-base sm:text-lg text-gray-400 leading-relaxed mb-10">
-              Breakthroughs in space exploration, nanotechnology, robotics, and climate tech rarely fail
-              on science — they fail on operational telemetry and market execution. Crelligent supplies
-              the edge hardware, anomaly intelligence, and commercialization engine that takes frontier
-              technology from lab bench to industrial scale.
+              Crelligent Frontier exists to provide the resources, telemetry infrastructure, and
+              commercialization foundation required for African researchers, institutions, and
+              founders to achieve world-class breakthroughs across space exploration, nanotechnology,
+              robotics, and emerging systems.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4 mb-12">
               <Link
                 href="/onboarding"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-gray-200 transition"
@@ -205,6 +206,20 @@ export default function FrontierPage() {
                 Validate Deep-Tech Demand on Velodesk
                 <ArrowRight className="w-4 h-4" />
               </a>
+            </div>
+
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#050505]">
+              <div className="relative aspect-[16/9] max-h-[540px] w-full">
+                <Image
+                  src="/images/frontier-orbital-telemetry.jpg"
+                  alt="Crelligent Frontier — Space-to-Ground Orbital Telemetry and Ground-Station Antenna Arrays across Africa"
+                  fill
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  className="object-cover object-center"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-80" />
+              </div>
             </div>
           </div>
         </section>
