@@ -16,9 +16,9 @@ import {
 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Crelligent Frontier — Space, Nanotechnology & Emerging Systems',
+  title: 'Crelligent Frontier — Africa’s Infrastructure for Space, Nano & Deep-Tech',
   description:
-    'The operating system, edge telemetry, and commercialization layer for space exploration, applied nanotechnology, and emerging deep-tech ventures.',
+    'Building the resources, telemetry infrastructure, and operating foundation for Africa to achieve breakthroughs across space exploration, nanotechnology, clean energy, robotics, biotech, sovereign AI, climate MRV, and next-gen communications.',
 }
 
 const ARCHITECTURE_LAYERS = [
@@ -97,26 +97,141 @@ const FRONTIER_DOMAINS = [
   },
   {
     num: '03',
-    badge: 'EMERGING TECH — ROBOTICS · ENERGY · CLIMATE · BIOTECH',
-    title: 'Closing the Lab-to-Market Valley of Death',
-    accent: 'text-indigo-400',
-    border: 'border-indigo-500/25',
-    bg: 'from-indigo-500/[0.08]',
+    badge: 'CLEAN ENERGY, MICROGRIDS & ENERGY STORAGE',
+    title: 'Circuit-Level Telemetry for Decentralized Power & Storage',
+    accent: 'text-amber-400',
+    border: 'border-amber-500/25',
+    bg: 'from-amber-500/[0.08]',
     summary:
-      'Brilliant deep-tech founders routinely spend 24 months engineering products no buyer will pay for. We give incubators, universities, and R&D teams a disciplined commercialization gate.',
+      'Reliable power is Africa’s #1 economic multiplier. As the continent leapfrogs straight to decentralized solar, battery storage, and green hydrogen, Crelligent delivers the telemetry brain.',
     plays: [
       {
-        heading: 'Velodesk Pre-Launch WTP Gate for Deep-Tech Hubs',
+        heading: 'Smart Microgrid & Battery Health (SEM + CEN + PRISM)',
         detail:
-          'Deploy Velodesk’s 60-Second Willingness-to-Pay Validator and 7-Signal PMF Score across university tech-transfer offices, grant cohorts, and deep-tech accelerators to verify paying demand before scaling R&D.',
+          'Non-invasive circuit-level monitoring across solar arrays, inverters, generators, and battery banks — flagging cell degradation, voltage anomalies, and theft in real time.',
       },
       {
-        heading: 'Physical-to-Digital Operating Nervous System',
+        heading: 'Automated Load & ESG Yield Intelligence',
         detail:
-          'Give energy microgrids, autonomous drones, cold-chain fleets, and industrial robotics a single command plane uniting hardware telemetry (CEN/CEP) with executive governance (ESRE OS).',
+          'Optimize energy dispatch and produce bankable, audit-ready power and carbon performance data for IPPs, mini-grid developers, and green infrastructure financiers.',
       },
     ],
-    stack: ['Velodesk', 'ESRE OS', 'CEP', 'Foundry'],
+    stack: ['SEM', 'CEN', 'PRISM', 'ESRE OS'],
+  },
+  {
+    num: '04',
+    badge: 'AUTONOMOUS ROBOTICS & DRONE SYSTEMS',
+    title: 'Fleet Telemetry & Mission Command for Autonomous Operations',
+    accent: 'text-pink-400',
+    border: 'border-pink-500/25',
+    bg: 'from-pink-500/[0.08]',
+    summary:
+      'Across vast African terrains, autonomous drones and industrial robotics unlock medical delivery, precision agriculture, mining, and pipeline inspection — when backed by resilient command infrastructure.',
+    plays: [
+      {
+        heading: 'Fleet Health & Anomaly Watchdog (PRISM + OCD)',
+        detail:
+          'Monitor battery telemetry, actuator drift, flight-path anomalies, and maintenance windows from a unified Operations Command Display.',
+      },
+      {
+        heading: 'Autonomous Dispatch & Regulatory Governance (ESRE OS)',
+        detail:
+          'Integrate mission scheduling, compliance logs, and unit-economics tracking so robotics operators scale from single pilots to continent-wide fleets.',
+      },
+    ],
+    stack: ['PRISM', 'OCD', 'CEP', 'ESRE OS'],
+  },
+  {
+    num: '05',
+    badge: 'BIOTECHNOLOGY & COLD-CHAIN MEDTECH',
+    title: 'GMP Cleanroom Compliance & Biotech Commercialization',
+    accent: 'text-teal-400',
+    border: 'border-teal-500/25',
+    bg: 'from-teal-500/[0.08]',
+    summary:
+      'Africa’s push toward local vaccine production, pharmaceutical manufacturing, and genomics requires unbroken cold-chain integrity and disciplined lab-to-market execution.',
+    plays: [
+      {
+        heading: '24/7 Cleanroom & Cold-Chain Assurance (ESA + PRISM)',
+        detail:
+          'Continuous thermal, humidity, and air-quality telemetry across pharma plants, biobanks, and medical cold chains to eliminate spoilage and prove GMP compliance.',
+      },
+      {
+        heading: 'Biotech & MedTech Venture Validation (Velodesk)',
+        detail:
+          'Equip African life-science spinouts and diagnostics teams with Pre-Launch WTP Validation and investor data rooms to accelerate institutional funding.',
+      },
+    ],
+    stack: ['ESA', 'PRISM', 'Velodesk', 'Foundry'],
+  },
+  {
+    num: '06',
+    badge: 'SOVEREIGN AI & EDGE COMPUTE',
+    title: 'Offline-Capable Edge AI Built for African Realities',
+    accent: 'text-violet-400',
+    border: 'border-violet-500/25',
+    bg: 'from-violet-500/[0.08]',
+    summary:
+      'Cloud-only AI breaks down under intermittent connectivity and unstable power. Crelligent engineers resilient edge intelligence rooted in African industrial and informal-economy realities.',
+    plays: [
+      {
+        heading: 'Resilient Edge Inference (CEN + ESRE OS)',
+        detail:
+          'Run local anomaly detection, industrial telemetry, and agentic workflows directly at the edge over unstable power and low-bandwidth cellular or LoRa links.',
+      },
+      {
+        heading: 'African Industrial & Informal-Economy Datasets (Core)',
+        detail:
+          'Combine Crelligent Core behavioral intelligence with enterprise L1–L5 telemetry to power domain-specific AI models tailored to African markets.',
+      },
+    ],
+    stack: ['CEN', 'ESRE OS', 'Core', 'PRISM'],
+  },
+  {
+    num: '07',
+    badge: 'CLIMATE TECH, WATER SECURITY & CARBON MRV',
+    title: 'Audit-Grade Measurement, Reporting & Verification (MRV)',
+    accent: 'text-emerald-300',
+    border: 'border-emerald-400/25',
+    bg: 'from-emerald-400/[0.08]',
+    summary:
+      'Unlocking billions in global climate finance and high-integrity carbon markets for Africa requires tamper-proof, continuous proof from both orbit and the ground.',
+    plays: [
+      {
+        heading: 'Space-to-Ground Carbon MRV (ESRE OS + ESA)',
+        detail:
+          'Fuse satellite vegetation/land-use data with ground-level environmental sensors to produce audit-grade carbon credit verification and climate-resilience metrics.',
+      },
+      {
+        heading: 'Smart Water & Agricultural Resource Telemetry',
+        detail:
+          'Instrument water treatment, irrigation, and industrial conservation systems to cut waste and prove measurable environmental impact.',
+      },
+    ],
+    stack: ['ESRE OS', 'ESA', 'PRISM', 'CEN'],
+  },
+  {
+    num: '08',
+    badge: 'NEXT-GEN COMMUNICATIONS & QUANTUM SENSING',
+    title: 'Sovereign Connectivity & Deep-Science Commercialization',
+    accent: 'text-blue-400',
+    border: 'border-blue-500/25',
+    bg: 'from-blue-500/[0.08]',
+    summary:
+      'Preparing Africa for the next decade of satellite-terrestrial hybrid communications and non-invasive subsurface mineral and water sensing.',
+    plays: [
+      {
+        heading: 'Hybrid Ground-Station & Network Telemetry (PRISM + OCD)',
+        detail:
+          'Real-time signal health, interference anomaly alerts, and uptime governance for satellite-terrestrial backhaul and remote rural connectivity nodes.',
+      },
+      {
+        heading: 'University Deep-Physics Licensing & Venture Studio (Foundry)',
+        detail:
+          'Partner with African physics, telecoms, and engineering faculties to validate commercial demand on Velodesk and spin out sovereign sensing technologies.',
+      },
+    ],
+    stack: ['PRISM', 'OCD', 'Velodesk', 'Foundry'],
   },
 ]
 
@@ -275,7 +390,7 @@ export default function FrontierPage() {
               Active Frontier Arenas
             </div>
             <h2 className="text-3xl sm:text-4xl font-light font-outfit text-white mb-4">
-              Where Crelligent plays across Space, Nano &amp; Deep-Tech
+              Eight Frontier Arenas Where Crelligent Builds Africa&apos;s Backbone
             </h2>
           </div>
 
